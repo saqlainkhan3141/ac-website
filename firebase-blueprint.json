@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "Appointment": {
+      "title": "Appointment",
+      "description": "An AC service or repair appointment booking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who booked." },
+        "name": { "type": "string", "description": "Customer name." },
+        "phone": { "type": "string", "description": "Customer phone number." },
+        "email": { "type": "string", "description": "Customer email." },
+        "address": { "type": "string", "description": "Service address." },
+        "area": { "type": "string", "description": "Mumbai area." },
+        "serviceType": { "type": "string", "description": "Type of service (Split, Window, Repair, etc)." },
+        "date": { "type": "string", "format": "date", "description": "Preferred date." },
+        "time": { "type": "string", "description": "Preferred time slot." },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"], "description": "Booking status." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of booking." }
+      },
+      "required": ["userId", "name", "phone", "serviceType", "date", "time", "status", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["client", "admin"] }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "Collection of all service appointments."
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and roles."
+    }
+  }
+}
